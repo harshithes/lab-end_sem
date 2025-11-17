@@ -1,4 +1,4 @@
-# Step 1: Build the Vite app
+
 FROM node:18 AS build
 
 WORKDIR /app
@@ -7,9 +7,9 @@ RUN npm install
 COPY . .
 RUN npm run build
 
-# Step 2: Serve the built files with nginx
+
 FROM nginx:alpine
-# Vite output folder = dist
+
 COPY --from=build /app/dist /usr/share/nginx/html
 
 EXPOSE 80
